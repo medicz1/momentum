@@ -55,7 +55,7 @@ HTML · CSS · JavaScript · Progressive Web App · Service Worker · LocalStora
 
 ## Links to fill before submission
 
-- Live demo: `[PASTE PUBLIC DEPLOYMENT URL]`
-- Source code: `[PASTE PUBLIC GITHUB REPOSITORY URL]`
+- Live demo: https://medicz1.github.io/momentum/
+- Source code: https://github.com/medicz1/momentum
 - Demo video: `[PASTE PUBLIC YOUTUBE/VIMEO URL]`
 - Team members and schools: `[ADD ELIGIBLE STUDENT DETAILS]`
