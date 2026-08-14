@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151522">
+  <meta name="description" content="Momentum turns student overwhelm into one calm, achievable next step.">
+  <title>Momentum — Your next step, made clear</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#today" aria-label="Momentum home">
+        <span class="brand-mark" aria-hidden="true">M</span><span>momentum</span>
+      </a>
+      <nav>
+        <button class="nav-item active" data-view="today"><span aria-hidden="true">◒</span> Today</button>
+        <button class="nav-item" data-view="tasks"><span aria-hidden="true">✓</span> All tasks <span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-view="insights"><span aria-hidden="true">⌁</span> Insights</button>
+      </nav>
+      <div class="sidebar-card">
+        <span class="tiny-label">THIS WEEK</span>
+        <strong id="week-progress">0 of 0 complete</strong>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <p>Small steps become momentum.</p>
+      </div>
+      <button class="profile"><span class="avatar">AS</span><span><strong>Alex Student</strong><small>Local workspace</small></span><span>•••</span></button>
+    </aside>
+
+    <main id="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div><span class="eyebrow" id="today-date"></span><h1 id="greeting">Good morning, Alex</h1></div>
+        <div class="header-actions">
+          <span class="privacy-pill"><span>●</span> Saved locally</span>
+          <button class="icon-button" id="reset-demo" title="Reset demo data" aria-label="Reset demo data">↻</button>
+          <button class="primary-button" id="add-task">＋ Add task</button>
+        </div>
+      </header>
+
+      <section class="view active" id="today-view">
+        <section class="hero-grid">
+          <article class="next-card">
+            <div class="card-topline"><span class="status-dot"></span><span>YOUR BEST NEXT STEP</span><span id="top-score">Priority 0</span></div>
+            <div id="next-task-content"></div>
+          </article>
+          <article class="energy-card">
+            <span class="tiny-label">HOW'S YOUR ENERGY?</span>
+            <h2>Plan for the person you are now.</h2>
+            <div class="energy-options" role="radiogroup" aria-label="Current energy">
+              <button data-energy="low" role="radio" aria-checked="false"><span>☁</span>Low</button>
+              <button data-energy="medium" role="radio" aria-checked="true" class="selected"><span>◐</span>Steady</button>
+              <button data-energy="high" role="radio" aria-checked="false"><span>✦</span>High</button>
+            </div>
+            <p id="energy-note">Balanced tasks with room to breathe.</p>
+          </article>
+        </section>
+
+        <section class="section-heading">
+          <div><span class="eyebrow">YOUR DAY AT A GLANCE</span><h2>A plan that fits</h2></div>
+          <button class="text-button" id="replan">Rebuild my plan ↗</button>
+        </section>
+        <section class="day-layout">
+          <div class="timeline-card" id="timeline"></div>
+          <aside class="risk-card">
+            <div class="risk-icon">⌁</div>
+            <span class="tiny-label">LOAD SIGNAL</span>
+            <h3 id="risk-title">Your week looks balanced</h3>
+            <p id="risk-copy">Momentum protects your attention by surfacing risks early.</p>
+            <div class="risk-list" id="risk-list"></div>
+          </aside>
+        </section>
+      </section>
+
+      <section class="view" id="tasks-view">
+        <section class="section-heading"><div><span class="eyebrow">WORKLOAD</span><h2>Everything on your plate</h2></div><div class="filter-row"><button class="chip selected" data-filter="active">Active</button><button class="chip" data-filter="all">All</button></div></section>
+        <div class="tasks-table" id="tasks-table"></div>
+      </section>
+
+      <section class="view" id="insights-view">
+        <section class="section-heading"><div><span class="eyebrow">REFLECTION</span><h2>See your momentum</h2></div></section>
+        <div class="insight-grid">
+          <article class="metric-card"><span>Completion</span><strong id="completion-metric">0%</strong><p>of planned work finished</p></article>
+          <article class="metric-card"><span>Focus time</span><strong id="focus-metric">0m</strong><p>protected this week</p></article>
+          <article class="metric-card accent"><span>Current streak</span><strong id="streak-metric">1 day</strong><p>Keep the gentle rhythm going</p></article>
+        </div>
+        <article class="reflection-card"><div><span class="eyebrow">A NOTE FROM MOMENTUM</span><h2>Progress is evidence, not pressure.</h2><p id="reflection-copy">Complete one task to begin seeing a pattern in your work.</p></div><div class="orb" aria-hidden="true"><span></span></div></article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="task-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">CAPTURE THE WORK</span><h2>Add a task</h2></div><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+      <label>What needs doing?<input name="title" required maxlength="80" placeholder="e.g. Draft research introduction"></label>
+      <div class="form-row"><label>Course<input name="course" required maxlength="20" placeholder="e.g. PSYC 201"></label><label>Due date<input name="dueAt" type="datetime-local" required></label></div>
+      <div class="form-row"><label>Estimated minutes<input name="minutes" type="number" min="10" max="600" step="5" value="45" required></label><label>Impact<select name="impact"><option value="3">Medium</option><option value="5">High</option><option value="1">Low</option></select></label></div>
+      <fieldset><legend>Energy needed</legend><div class="segmented"><label><input type="radio" name="energy" value="low"> Low</label><label><input type="radio" name="energy" value="medium" checked> Steady</label><label><input type="radio" name="energy" value="high"> High</label></div></fieldset>
+      <button class="primary-button full" value="default">Add to Momentum</button>
+    </form>
+  </dialog>
+
+  <dialog id="focus-dialog" class="focus-dialog">
+    <div class="focus-inner"><button class="icon-button focus-close" data-focus-close aria-label="Exit focus mode">×</button><span class="eyebrow">FOCUSING ON</span><h2 id="focus-title">Task</h2><div class="timer" id="timer">25:00</div><p>One thing. One calm block. Everything else can wait.</p><div class="focus-actions"><button class="secondary-button" id="timer-toggle">Pause</button><button class="primary-button" id="complete-focus">Complete task ✓</button></div></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
