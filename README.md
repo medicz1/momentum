@@ -2,7 +2,7 @@
 
 **Your next step, made clear.** Momentum is an offline-first workload navigator that helps students decide what to do next—not just collect more tasks.
 
-**[Try the live app](https://medicz1.github.io/momentum/)** · **[Watch the demo video in the repository](video/momentum-demo.mp4)**
+**[Try the live app](https://medicz1.github.io/momentum/)** · **[Watch the 72-second demo](https://youtu.be/8L6jbCmMo_0)**
 
 ![Momentum desktop dashboard](docs/screenshots/desktop.png)
 
